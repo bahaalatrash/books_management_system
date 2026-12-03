@@ -33,9 +33,6 @@ return Application::configure(basePath: dirname(__DIR__))
             fn(Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
-
-
-
         $exceptions->render(function (Throwable $th) {
             if ($th instanceof NotFoundHttpException) {
                 return api_failed(
